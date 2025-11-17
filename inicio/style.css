@@ -1,0 +1,177 @@
+/* ------------------------------------
+       FONDO OSCURO + EFECTO CRT
+------------------------------------ */
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #0aff0a;
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Efecto CRT */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 255, 0, 0.05) 2px
+    );
+    z-index: 10;
+}
+
+
+/* ------------------------------------
+            OVERLAY OSCURO
+------------------------------------ */
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: -1;
+}
+
+
+/* ------------------------------------
+         SCAN LINE ANIMADA
+------------------------------------ */
+
+.scanline {
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    background: linear-gradient(
+        rgba(0, 255, 0, 0.15) 0%,
+        rgba(0, 255, 0, 0.05) 50%,
+        rgba(0, 255, 0, 0) 100%
+    );
+    filter: blur(6px);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 120%; }
+}
+
+/* ------------------------------------
+           MATRIX RAIN BACKGROUND
+------------------------------------ */
+
+.matrix-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: url("/inicio/IMG/matrix.png"); /* tu PNG aquí */
+    background-size: cover;
+    opacity: 0.12; /* sutil para que no dañe la estética */
+    animation: matrixMove 18s linear infinite;
+    z-index: -2; /* detrás del overlay */
+    pointer-events: none;
+}
+
+@keyframes matrixMove {
+    from { transform: translateY(-10%); }
+    to { transform: translateY(10%); }
+}
+
+/* ------------------------------------
+            HEADER
+------------------------------------ */
+
+.header {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.header h1 {
+    font-size: 42px;
+    color: #0aff0a;
+    text-shadow: 0 0 10px #0aff0a;
+}
+
+.header p {
+    margin-top: -10px;
+    font-size: 16px;
+    color: #79ff79;
+}
+
+
+/* ------------------------------------
+           TARJETAS DE ARCHIVOS
+------------------------------------ */
+
+.files-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 50px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.file-card {
+    background: #050505;
+    padding: 25px;
+    border-left: 4px solid #0aff0a;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #0a430a inset;
+    transition: 0.3s;
+}
+
+.file-card:hover {
+    background: #0a0a0a;
+    transform: scale(1.02);
+    box-shadow: 0 0 25px #0aff0a;
+}
+
+.file-link {
+    text-decoration: none;
+    color: #0aff0a;
+}
+
+.file-card h2 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.file-card p {
+    font-size: 14px;
+    color: #79ff79;
+}
+
+
+/* ------------------------------------
+           RESPONSIVE
+------------------------------------ */
+
+@media (max-width: 600px) {
+    .header h1 {
+        font-size: 30px;
+    }
+
+    .file-card {
+        padding: 18px;
+    }
+
+    .file-card h2 {
+        font-size: 22px;
+    }
+}
